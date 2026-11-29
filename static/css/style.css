@@ -1,9 +1,225 @@
+/* general */
+
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 40px;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1110;
+  color: #f2f7f4;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.grey-text {
+  color: #91a29a;
+}
+
+/* logo */
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #22c982;
+}
+
+
+/* buttons */
+
+.green-button {
+  display: inline-block;
+  padding: 12px 18px;
+  background: #22c982;
+  color: #04150d;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.grey-button {
+  display: inline-block;
+  padding: 12px 18px;
+  background: none;
+  color: #f2f7f4;
+  border: 1px solid #263631;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+/* forms */
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  background: #0d1513;
+  color: #f2f7f4;
+  border: 1px solid #263631;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+
+/* login + add expense */
+
+.center-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.box {
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  background: #111a18;
+  border: 1px solid #263631;
+  border-radius: 14px;
+}
+
+.password-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+
+/* sidebar */
+
+.page {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  padding: 20px;
+  background: #0d1513;
+  border-right: 1px solid #263631;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar a {
+  padding: 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  color: #91a29a;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  color: #22c982;
+  background: #153327;
+}
+
+.sidebar .logout {
+  margin-top: auto;
+  color: #ff7070;
+}
+
+
+/* main content */
+
+main {
+  flex: 1;
+  padding: 30px 40px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card {
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #111a18;
+  border: 1px solid #263631;
+  border-radius: 14px;
+}
+
+/* summary cards */
+.cards {
+  display: flex;
+  gap: 16px;
+}
+
+.cards .card {
+  flex: 1;
+}
+
+
+/* tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #263631;
+}
+
+th {
+  color: #91a29a;
+  font-size: 13px;
+}
+
+/* category tag */
+.tag {
+  padding: 4px 10px;
+  background: #153729;
+  color: #8ce6bb;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.amount {
+  color: #22c982;
+  font-weight: bold;
+}
+
+
+/* phones */
+
+@media (max-width: 700px) {
+  .page {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .cards {
+    flex-direction: column;
+  }
+
+  main {
+    padding: 20px;
+  }
 }

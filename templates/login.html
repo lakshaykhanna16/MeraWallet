@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}MeraWallet | Login{% endblock %}
+
+{% block content %}
+<div class="center-page">
+    <div class="box">
+
+        <p class="logo">Mera<span>Wallet</span></p>
+        <h1>Welcome back</h1>
+        <p class="grey-text">Enter your password to open your wallet.</p>
+
+        <form method="POST">
+            <label for="password">Password</label>
+
+            <div class="password-row">
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                <button type="button" id="show-password" class="grey-button">Show</button>
+            </div>
+
+            <button type="submit" class="green-button">Login</button>
+        </form>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

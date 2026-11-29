@@ -15,8 +15,23 @@ db.init_app(app)
 
 
 @app.route("/")
-def home():
-    return render_template("index.html")
+def login():
+    return render_template("login.html")
+
+
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
+
+@app.route("/expenses")
+def expenses():
+    return render_template("expenses.html")
+
+
+@app.route("/add-expense")
+def add_expense():
+    return render_template("expense_form.html")
 
 
 if __name__ == "__main__":
