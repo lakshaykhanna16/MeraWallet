@@ -1,152 +1,87 @@
 # MeraWallet
 
-A simple, personal expense tracker built to help you manage your money, track your spending, and understand where your money goes.
+MeraWallet is a personal expense tracker. You log what you spend, and it shows you where the money is going: your total spending, this month's spending and a breakdown by category.
 
-**Live Demo:** https://merawallet.vercel.app/
+I built it as my final project for Harvard's CS50x.
 
-Developed as the final project for **Harvard's CS50x: Introduction to Computer Science**.
+**Live:** https://merawallet.vercel.app/
 
 ## Features
 
-- **User Authentication** – Create an account and securely log in.
-- **Password Security** – Passwords are hashed using Werkzeug before being stored.
-- **Personal Dashboard** – View your total spending, current month's expenses, and total number of transactions.
-- **Expense Management** – Add, view, edit, and delete expenses.
-- **Spending Analytics** – Visualize your spending by category using interactive doughnut charts.
-- **Recent Transactions** – Quickly view your five most recent expenses.
-- **User-specific Data** – Each user can access and manage only their own expenses.
+- Sign up and log in with your own account (passwords are hashed with Werkzeug)
+- Add, edit and delete expenses
+- Dashboard with total spent, this month's spending and number of transactions
+- Doughnut chart of spending by category
+- Your five most recent transactions on the dashboard
+- Every user sees only their own data
+- Works on mobile as well as desktop
 
-## Tech Stack
+## Built with
 
-| Technology | Purpose |
-|---|---|
-| Python | Backend programming |
-| Flask | Web framework |
-| Flask-SQLAlchemy | Database ORM |
-| PostgreSQL | Database |
-| Neon | Cloud database hosting |
-| HTML | Page structure |
-| CSS | Styling and layout |
-| JavaScript | Frontend interactions |
-| Chart.js | Spending visualizations |
-| Vercel | Deployment |
+- **Backend:** Python, Flask, Flask-SQLAlchemy
+- **Database:** PostgreSQL, hosted on Neon
+- **Frontend:** HTML, CSS, JavaScript, Chart.js
+- **Hosting:** Vercel
 
-## Getting Started
+## Running it locally
 
-Follow these steps to run MeraWallet locally.
-
-### 1. Clone the repository
+You'll need Python 3 and a PostgreSQL database. A free Neon database works fine.
 
 ```bash
 git clone https://github.com/lakshaykhanna16/MeraWallet.git
 cd MeraWallet
-```
-
-### 2. Create a virtual environment
-
-```bash
 python -m venv .venv
-```
-
-Activate it:
-
-**Windows**
-```bash
-.venv\Scripts\activate
-```
-
-**macOS / Linux**
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
+source .venv/bin/activate        # on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
-
-Create a `.env` file in the root directory:
+Create a `.env` file in the project root:
 
 ```env
-DATABASE_URL=your_postgresql_database_url
-SECRET_KEY=your_secret_key
+DATABASE_URL=your_postgresql_connection_string
+SECRET_KEY=any_long_random_string
 ```
 
-- `DATABASE_URL`: Your PostgreSQL connection string.
-- `SECRET_KEY`: A secret key used by Flask to secure sessions.
-
-Make sure you never commit your actual `.env` file or expose your secret keys publicly.
-
-### 5. Run the application
+Start the server:
 
 ```bash
 flask --app app run --debug
 ```
 
-Open your browser and visit:
+Then open http://127.0.0.1:5000 in your browser.
 
-```text
-http://127.0.0.1:5000
-```
-
-## Project Structure
+## Project structure
 
 ```text
 MeraWallet/
-│
-├── app.py
-├── models.py
+├── app.py              # routes and app setup
+├── models.py           # database models
+├── extensions.py       # database setup
 ├── requirements.txt
-├── .gitignore
-├── README.md
-│
-├── templates/
-│   ├── base.html
-│   ├── login.html
-│   ├── register.html
-│   ├── dashboard.html
-│   ├── expenses.html
-│   └── expense_form.html
-│
+├── templates/          # HTML pages
 └── static/
-    └── css/
+    ├── css/
+    └── js/
 ```
-
-## Database
-
-MeraWallet uses PostgreSQL for storing user accounts and expense records.
-
-The database is hosted on **Neon**, allowing the application to use a cloud-based PostgreSQL database.
-
-Flask-SQLAlchemy is used to interact with the database through Python models.
 
 ## Deployment
 
-The application is deployed on **Vercel** and uses **Neon PostgreSQL** for database hosting.
+The live version runs on Vercel, with the database on Neon. `DATABASE_URL` and `SECRET_KEY` are set in the Vercel project settings, so no secrets are stored in the repo.
 
-Environment variables are configured through the Vercel project settings rather than being stored in the source code.
+## What's next
 
-**Live Application:** https://merawallet.vercel.app/
-
-## Future Improvements
-
-Some ideas for future development:
-
-- Monthly and yearly spending reports
-- Budget setting and tracking
+- Monthly and yearly reports
+- Budgets
 - Export expenses to CSV
-- Improved filtering and search
-- More detailed spending analytics
+- Search and filters on the expenses page
 
 ## Author
 
-**Lakshay Khanna**
+**Lakshay Khanna** · [GitHub](https://github.com/lakshaykhanna16)
 
-- GitHub: [@lakshaykhanna16](https://github.com/lakshaykhanna16)
-- Project Repository: [MeraWallet](https://github.com/lakshaykhanna16/MeraWallet)
+## License
+
+See [LICENSE](LICENSE).
 
 ---
 
