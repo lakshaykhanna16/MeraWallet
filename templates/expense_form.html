@@ -1,6 +1,7 @@
+
 {% extends "base.html" %}
 
-{% block title %}MeraWallet | Add Expense{% endblock %}
+{% block title %}MeraWallet | {{ "Edit Expense" if expense else "Add Expense" }}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/expenses_form.css') }}">
@@ -10,32 +11,69 @@
 <div class="center-page">
     <div class="box">
 
-        <h1>Add Expense</h1>
+        <h1>{{ "Edit Expense" if expense else "Add Expense" }}</h1>
 
         <form method="POST">
+
             <label for="title">Expense name</label>
-            <input type="text" id="title" name="title" placeholder="e.g. Coffee" required>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="e.g. Coffee"
+                value="{{ expense.title if expense else '' }}"
+                required
+            >
 
             <label for="amount">Amount (₹)</label>
-            <input type="number" id="amount" name="amount" min="0.01" step="0.01" placeholder="e.g. 150" required>
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                min="0.01"
+                step="0.01"
+                placeholder="e.g. 150"
+                value="{{ expense.amount if expense else '' }}"
+                required
+            >
+
             <label for="category">Category</label>
             <select id="category" name="category" required>
                 <option value="">Select a category</option>
-                <option>Food</option>
-                <option>Travel</option>
-                <option>Shopping</option>
-                <option>Bills</option>
-                <option>Other</option>
+
+                {% for category in ["Food", "Travel", "Shopping", "Bills", "Other"] %}
+                <option value="{{ category }}"
+                    {% if expense and expense.category == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+                {% endfor %}
             </select>
 
             <label for="date">Date</label>
-            <input type="date" id="date" name="date" required>
+            <input
+                type="date"
+                id="date"
+                name="date"
+                value="{{ expense.date.isoformat() if expense else '' }}"
+                required
+            >
 
             <label for="description">Description</label>
-            <textarea id="description" name="description" rows="3" placeholder="Add a note..."></textarea>
+            <textarea
+                id="description"
+                name="description"
+                rows="3"
+                placeholder="Add a note..."
+            >{{ expense.description if expense else '' }}</textarea>
 
-            <a href="{{ url_for('expenses') }}" class="grey-button">Cancel</a>
-            <button type="submit" class="green-button">Save</button>
+            <a href="{{ url_for('expenses') }}" class="grey-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="green-button">
+                {{ "Update Expense" if expense else "Save" }}
+            </button>
+
         </form>
 
     </div>

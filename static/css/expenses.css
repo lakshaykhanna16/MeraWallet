@@ -1,0 +1,60 @@
+
+/* Expense table */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #26352f;
+}
+
+th {
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+/* Edit and Delete buttons */
+
+.action-buttons {
+    white-space: nowrap;
+}
+
+.action-buttons form {
+    display: inline;
+}
+
+.edit-button,
+.delete-button {
+    display: inline-block;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+    margin-right: 5px;
+}
+
+.edit-button {
+    background: #174c39;
+    color: #6ee7b7;
+}
+
+.delete-button {
+    background: #4b2020;
+    color: #fca5a5;
+}
+
+.edit-button:hover,
+.delete-button:hover {
+    opacity: 0.8;
+}
