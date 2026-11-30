@@ -177,8 +177,24 @@ th {
     flex-direction: column;
   }
 
+  /* sidebar becomes a bar on top */
   .sidebar {
     width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: none;
+    border-bottom: 1px solid #263631;
+  }
+
+  /* logo on its own line, links next to each other below it */
+  .sidebar .logo {
+    width: 100%;
+    margin: 0 0 10px 0;
+  }
+
+  .sidebar a {
+    margin-right: 6px;
+    margin-bottom: 0;
   }
 
   .cards {
@@ -191,5 +207,10 @@ th {
 
   main {
     padding: 20px;
+  }
+
+  /* smaller heading so it fits next to the button */
+  h1 {
+    font-size: 24px;
   }
 }
