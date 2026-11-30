@@ -1,18 +1,17 @@
+
 import os
 from datetime import date
 from decimal import Decimal, InvalidOperation
+from functools import wraps
 
 from flask import Flask, render_template, request, redirect, url_for, session
-from werkzeug.security import  check_password_hash
-from werkzeug.security import generate_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
+from dotenv import load_dotenv
 
 from models import Expense, User
 from extensions import db
 
-from dotenv import load_dotenv
 load_dotenv()
-
-from functools import wraps
 
 app = Flask(__name__)
 
@@ -44,10 +43,8 @@ def login():
         email = request.form["email"].strip().lower()
         password = request.form["password"]
 
-        # Find the user by email
         user = User.query.filter_by(email=email).first()
 
-        # Check whether the user exists and password is correct
         if user and check_password_hash(user.password_hash, password):
 
             session["user_id"] = user.user_id
@@ -65,28 +62,23 @@ def register():
 
     if request.method == "POST":
 
-        # Get information from the form
         name = request.form["name"].strip()
         email = request.form["email"].strip().lower()
         password = request.form["password"]
 
-        # Check if the email already exists
         existing_user = User.query.filter_by(email=email).first()
 
         if existing_user:
             return "Email already registered. Please use another email.", 400
 
-        # Convert password into a secure hash
         password_hash = generate_password_hash(password)
 
-        # Create a new user
         new_user = User(
             name=name,
             email=email,
             password_hash=password_hash
         )
 
-        # Save user in database
         db.session.add(new_user)
         db.session.commit()
 
@@ -104,13 +96,13 @@ def dashboard():
         user_id=session["user_id"]
     ).all()
 
-    # 1. Calculate total spending
+    # Calculate total spending
     total_spent = Decimal("0.00")
 
     for expense in expenses:
         total_spent = total_spent + expense.amount
 
-    # 2. Calculate this month's spending
+    # Calculate this month's spending
     today = date.today()
     month_spent = Decimal("0.00")
 
@@ -118,17 +110,17 @@ def dashboard():
         if expense.date.month == today.month and expense.date.year == today.year:
             month_spent = month_spent + expense.amount
 
-    # 3. Count total expenses
+    # Count expenses
     expense_count = len(expenses)
 
-    # 4. Get the 5 most recent expenses
+    # Get the 5 most recent expenses
     recent_expenses = Expense.query.filter_by(
         user_id=session["user_id"]
     ).order_by(
         Expense.date.desc()
     ).limit(5).all()
 
-    # 5. Calculate spending by category
+    # Calculate spending by category
     category_totals = {}
 
     for expense in expenses:
@@ -140,7 +132,7 @@ def dashboard():
 
         category_totals[category] = category_totals[category] + expense.amount
 
-    # 6. Prepare category data for the chart
+    # Prepare data for the chart
     category_labels = []
     category_amounts = []
 
@@ -148,13 +140,13 @@ def dashboard():
         category_labels.append(category)
         category_amounts.append(float(category_totals[category]))
 
-    # 7. Send everything to the dashboard HTML
     return render_template(
         "dashboard.html",
         total_spent=total_spent,
         month_spent=month_spent,
         expense_count=expense_count,
         recent_expenses=recent_expenses,
+        category_totals=category_totals,
         category_labels=category_labels,
         category_amounts=category_amounts
     )
@@ -176,6 +168,7 @@ def expenses():
 @app.route("/add-expense", methods=["GET", "POST"])
 @login_required
 def add_expense():
+
     if request.method == "POST":
         try:
             title = request.form["title"].strip()
@@ -188,13 +181,13 @@ def add_expense():
                 return "Invalid expense details. Please go back and try again.", 400
 
             expense = Expense(
-                                title=title,
-                                amount=amount,
-                                category=category,
-                                date=expense_date,
-                                description=description,
-                                user_id=session["user_id"]
-                            )
+                title=title,
+                amount=amount,
+                category=category,
+                date=expense_date,
+                description=description,
+                user_id=session["user_id"]
+            )
 
             db.session.add(expense)
             db.session.commit()
@@ -211,10 +204,11 @@ def add_expense():
 @app.route("/edit-expense/<int:expense_id>", methods=["GET", "POST"])
 @login_required
 def edit_expense(expense_id):
+
     expense = Expense.query.filter_by(
-                expense_id=expense_id,
-                user_id=session["user_id"]
-                ).first()
+        expense_id=expense_id,
+        user_id=session["user_id"]
+    ).first()
 
     if not expense:
         return redirect(url_for("expenses"))
@@ -250,10 +244,11 @@ def edit_expense(expense_id):
 @app.route("/delete-expense/<int:expense_id>", methods=["POST"])
 @login_required
 def delete_expense(expense_id):
+
     expense = Expense.query.filter_by(
-                    expense_id=expense_id,
-                    user_id=session["user_id"]
-                    ).first()
+        expense_id=expense_id,
+        user_id=session["user_id"]
+    ).first()
 
     if expense:
         db.session.delete(expense)
@@ -261,12 +256,15 @@ def delete_expense(expense_id):
 
     return redirect(url_for("expenses"))
 
+
 @app.route("/logout")
+@login_required
 def logout():
 
     session.clear()
 
     return redirect(url_for("login"))
+
 
 if __name__ == "__main__":
     app.run(debug=True)

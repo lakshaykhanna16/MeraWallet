@@ -149,6 +149,26 @@ th {
   width: 100%;
   overflow-x: auto;
 }
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* expenses + chart side by side */
+.dashboard-row {
+  display: flex;
+  gap: 16px;
+}
+
+/* 3 parts + 2 parts = 60% / 40% */
+.left-box {
+  flex: 3;
+}
+
+.right-box {
+  flex: 2;
+}
 
 /* phones */
 
@@ -162,6 +182,10 @@ th {
   }
 
   .cards {
+    flex-direction: column;
+  }
+
+  .dashboard-row {
     flex-direction: column;
   }
 
