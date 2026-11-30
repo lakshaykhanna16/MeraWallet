@@ -40,8 +40,11 @@
 
         </div>
 
-        <!-- recent expenses -->
-        <div class="card">
+        <!-- row with 2 boxes: expenses (left) and chart (right) -->
+        <div class="dashboard-row">
+
+        <!-- recent expenses (left, 60%) -->
+        <div class="card left-box">
             <h3>Recent Expenses</h3>
 
             <div class="table-container">
@@ -77,16 +80,17 @@
             <a href="{{ url_for('expenses') }}">View all expenses →</a>
         </div>
 
-        <!-- category breakdown -->
-        
-        <!-- Category spending chart -->
-        <div class="card">
+        <!-- category chart (right, 40%) -->
+        <div class="card right-box">
             <h3>Spending by Category</h3>
 
             <div class="chart-container">
                 <canvas id="categoryChart"></canvas>
             </div>
         </div>
+
+        </div>
+        <!-- end of dashboard-row -->
 
 
     </main>
