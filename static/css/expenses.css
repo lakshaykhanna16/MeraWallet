@@ -58,3 +58,11 @@ th {
 .delete-button:hover {
     opacity: 0.8;
 }
+
+/* phones */
+
+@media (max-width: 700px) {
+    th, td {
+        padding: 10px 8px;
+    }
+}
