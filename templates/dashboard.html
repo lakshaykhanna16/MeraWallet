@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}MeraWallet | Dashboard{% endblock %}
@@ -21,58 +22,106 @@
 
         <!-- summary cards -->
         <div class="cards">
+
             <div class="card">
                 <p class="grey-text">Total spent</p>
-                <h2>₹2,450</h2>
+                <h2>₹{{ "%.2f"|format(total_spent) }}</h2>
             </div>
 
             <div class="card">
                 <p class="grey-text">This month</p>
-                <h2>₹830</h2>
+                <h2>₹{{ "%.2f"|format(month_spent) }}</h2>
             </div>
 
             <div class="card">
                 <p class="grey-text">Number of expenses</p>
-                <h2>12</h2>
+                <h2>{{ expense_count }}</h2>
             </div>
+
         </div>
 
         <!-- recent expenses -->
         <div class="card">
             <h3>Recent Expenses</h3>
 
-            <table>
-                <tr>
-                    <th>Expense</th>
-                    <th>Category</th>
-                    <th>Date</th>
-                    <th>Amount</th>
-                </tr>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Expense</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
 
-                <!-- sample rows -->
-                <tr>
-                    <td>Coffee</td>
-                    <td><span class="tag">Food</span></td>
-                    <td>2026-11-30</td>
-                    <td class="amount">₹150.00</td>
-                </tr>
+                    <tbody>
+                        {% for expense in recent_expenses %}
+                        <tr>
+                            <td>{{ expense.title }}</td>
+                            <td><span class="tag">{{ expense.category }}</span></td>
+                            <td>{{ expense.date.strftime("%d %b %Y") }}</td>
+                            <td class="amount">
+                                ₹{{ "%.2f"|format(expense.amount) }}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4">No expenses yet. Add your first expense!</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
 
-                <tr>
-                    <td>Bus ticket</td>
-                    <td><span class="tag">Travel</span></td>
-                    <td>2026-11-29</td>
-                    <td class="amount">₹40.00</td>
-                </tr>
-
-                <tr>
-                    <td>Notebook</td>
-                    <td><span class="tag">Shopping</span></td>
-                    <td>2026-11-28</td>
-                    <td class="amount">₹90.00</td>
-                </tr>
-            </table>
+            <a href="{{ url_for('expenses') }}">View all expenses →</a>
         </div>
+
+        <!-- category breakdown -->
+        
+        <!-- Category spending chart -->
+        <div class="card">
+            <h3>Spending by Category</h3>
+
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+
     </main>
 
 </div>
+
+
+<!-- Chart.js library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Get category names and amounts from Flask
+    const labels = {{ category_labels | tojson }};
+    const amounts = {{ category_amounts | tojson }};
+
+    // Find our canvas
+    const chartArea = document.getElementById("categoryChart");
+
+    // Create the chart
+    new Chart(chartArea, {
+        type: "doughnut",
+
+        data: {
+            labels: labels,
+
+            datasets: [{
+                data: amounts
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+</script>
+
 {% endblock %}

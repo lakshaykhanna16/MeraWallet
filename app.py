@@ -24,9 +24,66 @@ def login():
     return render_template("login.html")
 
 
+
 @app.route("/dashboard")
 def dashboard():
-    return render_template("dashboard.html")
+
+    # Get all expenses from the database
+    expenses = Expense.query.all()
+
+    # Calculate total spending
+    total_spent = 0
+
+    for expense in expenses:
+        total_spent += expense.amount
+
+    # Count expenses
+    expense_count = len(expenses)
+
+    # Calculate this month's spending
+    today = date.today()
+    month_spent = 0
+
+    for expense in expenses:
+        if expense.date.month == today.month and expense.date.year == today.year:
+            month_spent += expense.amount
+
+    # Get the 5 most recent expenses
+    recent_expenses = Expense.query.order_by(
+        Expense.date.desc()
+    ).limit(5).all()
+
+    # Calculate spending by category
+    category_totals = {}
+
+    for expense in expenses:
+        category = expense.category
+
+        if category in category_totals:
+            category_totals[category] += expense.amount
+        else:
+            category_totals[category] = expense.amount
+            
+        # Prepare data for the chart
+        category_labels = []
+        category_amounts = []
+
+        for category, amount in category_totals.items():
+            category_labels.append(category)
+            category_amounts.append(float(amount))
+
+    return render_template(
+        "dashboard.html",
+        total_spent=total_spent,
+        expense_count=expense_count,
+        month_spent=month_spent,
+        recent_expenses=recent_expenses,
+        category_totals=category_totals,
+        
+        category_labels=category_labels,
+        category_amounts=category_amounts
+    )
+
 
 
 @app.route("/expenses")
