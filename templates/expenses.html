@@ -2,6 +2,10 @@
 
 {% block title %}MeraWallet | Expenses{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/expenses.css') }}">
+{% endblock %}
+
 {% block content %}
 <div class="page">
 
@@ -20,49 +24,24 @@
         </div>
 
         <div class="card">
-            <table>
-                <tr>
-                    <th>Expense</th>
-                    <th>Category</th>
-                    <th>Date</th>
-                    <th>Amount</th>
-                </tr>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Expense</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                    </tr>
 
-                <!-- sample rows -->
-                <tr>
-                    <td>Coffee</td>
-                    <td><span class="tag">Food</span></td>
-                    <td>2026-11-30</td>
-                    <td class="amount">₹150.00</td>
-                </tr>
-
-                <tr>
-                    <td>Bus ticket</td>
-                    <td><span class="tag">Travel</span></td>
-                    <td>2026-11-29</td>
-                    <td class="amount">₹40.00</td>
-                </tr>
-
-                <tr>
-                    <td>Notebook</td>
-                    <td><span class="tag">Shopping</span></td>
-                    <td>2026-11-28</td>
-                    <td class="amount">₹90.00</td>
-                </tr>
-
-                <tr>
-                    <td>Phone recharge</td>
-                    <td><span class="tag">Bills</span></td>
-                    <td>2026-11-25</td>
-                    <td class="amount">₹299.00</td>
-                </tr>
-
-                <tr>
-                    <td>Movie</td>
-                    <td><span class="tag">Other</span></td>
-                    <td>2026-11-22</td>
-                    <td class="amount">₹250.00</td>
-                </tr>
+                    <!-- sample rows -->
+                    <tr>
+                        <td>Coffee</td>
+                        <td><span class="tag">Food</span></td>
+                        <td>2026-11-30</td>
+                        <td class="amount">₹150.00</td>
+                    </tr>
+                </table>
+            </div>
             </table>
         </div>
     </main>

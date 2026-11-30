@@ -45,63 +45,6 @@ a {
   cursor: pointer;
 }
 
-.grey-button {
-  display: inline-block;
-  padding: 12px 18px;
-  background: none;
-  color: #f2f7f4;
-  border: 1px solid #263631;
-  border-radius: 8px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-
-/* forms */
-
-label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 14px;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 18px;
-  background: #0d1513;
-  color: #f2f7f4;
-  border: 1px solid #263631;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-
-/* login + add expense */
-
-.center-page {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.box {
-  width: 100%;
-  max-width: 450px;
-  padding: 30px;
-  background: #111a18;
-  border: 1px solid #263631;
-  border-radius: 14px;
-}
-
-.password-row {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-
 
 /* sidebar */
 
@@ -202,7 +145,10 @@ th {
   color: #22c982;
   font-weight: bold;
 }
-
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
 
 /* phones */
 
