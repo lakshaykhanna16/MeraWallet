@@ -58,7 +58,55 @@ th {
 .delete-button:hover {
     opacity: 0.8;
 }
+/* Search input */
 
+.search-form input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 15px;
+    background: #111a18;
+    color: #f2f7f4;
+    border: 1px solid #263631;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-form input::placeholder {
+    color: #718078;
+}
+
+.search-form input:focus {
+    border-color: #22c982;
+    box-shadow: 0 0 0 3px rgba(34, 201, 130, 0.12);
+}
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    margin-bottom: 20px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-form button,
+.search-form .clear-search {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.search-form .clear-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 10px;
+}
 /* phones */
 
 @media (max-width: 700px) {

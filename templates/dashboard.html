@@ -58,7 +58,7 @@
 
             <div class="card wide-box">
 
-                <h3>Income vs Expenses (last 6 months)</h3>
+                <h3>Income vs Expenses (All Time)</h3>
 
                 <div class="chart-container">
                     <canvas id="monthChart"></canvas>
@@ -136,24 +136,22 @@
 </div>
 {% endblock %}
 
+
 {% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-
-    // grey text and dark grid lines so the charts match the dark theme
+    // Match chart text and grid lines to the dark theme
     Chart.defaults.color = "#91a29a";
     Chart.defaults.borderColor = "#263631";
 
-
-    // Income vs expenses chart (last 6 months)
+    // All-time income and expense data
     const monthLabels = {{ month_labels | tojson }};
     const monthIncomeAmounts = {{ month_income_amounts | tojson }};
     const monthSpentAmounts = {{ month_spent_amounts | tojson }};
 
-    const monthArea = document.getElementById("monthChart");
-
-    new Chart(monthArea, {
+    // Income vs Expenses chart
+    new Chart(document.getElementById("monthChart"), {
         type: "bar",
 
         data: {
@@ -163,24 +161,29 @@
                 {
                     label: "Income",
                     data: monthIncomeAmounts,
-                    backgroundColor: "#22c982",
-                    borderRadius: 6
+                    backgroundColor: "#22c982"
                 },
                 {
                     label: "Expenses",
                     data: monthSpentAmounts,
-                    backgroundColor: "#ff7070",
-                    borderRadius: 6
+                    backgroundColor: "#ff7070"
                 }
             ]
         },
 
         options: {
+            indexAxis: "y",
             responsive: true,
             maintainAspectRatio: false,
 
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            },
+
             scales: {
-                y: {
+                x: {
                     beginAtZero: true
                 }
             }
@@ -188,16 +191,13 @@
     });
 
 
-    // Spending by category chart (all expenses)
+    // Spending by Category chart
     const categoryLabels = {{ category_labels | tojson }};
     const categoryAmounts = {{ category_amounts | tojson }};
 
-    // only draw it when there are expenses this month
     if (categoryLabels.length > 0) {
 
-        const categoryArea = document.getElementById("categoryChart");
-
-        new Chart(categoryArea, {
+        new Chart(document.getElementById("categoryChart"), {
             type: "doughnut",
 
             data: {
@@ -205,7 +205,16 @@
 
                 datasets: [{
                     data: categoryAmounts,
-                    backgroundColor: ["#22c982", "#4da3ff", "#f5b942", "#ff7070", "#b07cff", "#4dd4d4", "#ff9f5a", "#91a29a"],
+                    backgroundColor: [
+                        "#22c982",
+                        "#4da3ff",
+                        "#f5b942",
+                        "#ff7070",
+                        "#b07cff",
+                        "#4dd4d4",
+                        "#ff9f5a",
+                        "#91a29a"
+                    ],
                     borderColor: "#111a18"
                 }]
             },
@@ -222,6 +231,6 @@
             }
         });
     }
-
 </script>
+
 {% endblock %}
