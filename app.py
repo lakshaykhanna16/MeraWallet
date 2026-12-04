@@ -22,7 +22,10 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db.init_app(app)
 
 
-# Protect routes that require a logged-in user
+# -------------------------
+# LOGIN REQUIRED
+# -------------------------
+
 def login_required(route_function):
 
     @wraps(route_function)
@@ -102,23 +105,21 @@ def dashboard():
 
     user_id = session["user_id"]
 
-    # Get this user's expenses
+    # Get all expenses and income belonging to this user
     expenses = Expense.query.filter_by(
         user_id=user_id
     ).all()
 
-    # Get this user's income
     incomes = Income.query.filter_by(
         user_id=user_id
     ).all()
 
-    # Calculate total expenses
+    # Calculate total expenses and income
     total_spent = sum(
         (expense.amount for expense in expenses),
         Decimal("0.00")
     )
 
-    # Calculate total income
     total_income = sum(
         (income.amount for income in incomes),
         Decimal("0.00")
@@ -127,49 +128,11 @@ def dashboard():
     remaining_balance = total_income - total_spent
     expense_count = len(expenses)
 
-    # ----- LAST 6 MONTHS (for the bar chart) -----
+    # Prepare all-time income and expense chart data
+    month_labels = ["All Time"]
 
-    # Make the month names, oldest first, e.g. ["Jul 2026", ..., "Dec 2026"]
-    today = date.today()
-    year = today.year
-    month = today.month
-
-    month_labels = []
-
-    for i in range(6):
-        month_labels.insert(0, date(year, month, 1).strftime("%b %Y"))
-
-        # go back one month
-        month = month - 1
-
-        if month == 0:
-            month = 12
-            year = year - 1
-
-    # Every month starts at 0
-    income_by_month = {}
-    spent_by_month = {}
-
-    for label in month_labels:
-        income_by_month[label] = 0
-        spent_by_month[label] = 0
-
-    # Add each income to its month (older months are skipped)
-    for income in incomes:
-        label = income.date.strftime("%b %Y")
-
-        if label in income_by_month:
-            income_by_month[label] += float(income.amount)
-
-    # Add each expense to its month (older months are skipped)
-    for expense in expenses:
-        label = expense.date.strftime("%b %Y")
-
-        if label in spent_by_month:
-            spent_by_month[label] += float(expense.amount)
-
-    month_income_amounts = list(income_by_month.values())
-    month_spent_amounts = list(spent_by_month.values())
+    month_income_amounts = [float(total_income)]
+    month_spent_amounts = [float(total_spent)]
 
     # Get five most recent expenses
     recent_expenses = Expense.query.filter_by(
@@ -190,7 +153,6 @@ def dashboard():
 
         category_totals[category] += expense.amount
 
-    # Prepare category chart data
     category_labels = list(category_totals.keys())
 
     category_amounts = [
@@ -220,13 +182,26 @@ def dashboard():
 @login_required
 def expenses():
 
-    all_expenses = Expense.query.filter_by(
+    search = request.args.get("q", "").strip()
+
+    query = Expense.query.filter_by(
         user_id=session["user_id"]
-    ).order_by(
+    )
+
+    if search:
+        query = query.filter(
+            Expense.title.ilike(f"%{search}%")
+        )
+
+    all_expenses = query.order_by(
         Expense.date.desc()
     ).all()
 
-    return render_template("expenses.html", expenses=all_expenses)
+    return render_template(
+        "expenses.html",
+        expenses=all_expenses,
+        search=search
+    )
 
 
 @app.route("/add-expense", methods=["GET", "POST"])
@@ -244,7 +219,7 @@ def add_expense():
             if not title or amount <= 0:
                 return "Invalid expense details. Please go back and try again.", 400
 
-            expense = Expense(
+            new_expense = Expense(
                 title=title,
                 amount=amount,
                 category=category,
@@ -253,7 +228,7 @@ def add_expense():
                 user_id=session["user_id"]
             )
 
-            db.session.add(expense)
+            db.session.add(new_expense)
             db.session.commit()
 
             return redirect(url_for("expenses"))
@@ -329,13 +304,26 @@ def delete_expense(expense_id):
 @login_required
 def income():
 
-    all_income = Income.query.filter_by(
+    search = request.args.get("q", "").strip()
+
+    query = Income.query.filter_by(
         user_id=session["user_id"]
-    ).order_by(
+    )
+
+    if search:
+        query = query.filter(
+            Income.title.ilike(f"%{search}%")
+        )
+
+    all_income = query.order_by(
         Income.date.desc()
     ).all()
 
-    return render_template("income.html", incomes=all_income)
+    return render_template(
+        "income.html",
+        incomes=all_income,
+        search=search
+    )
 
 
 @app.route("/add-income", methods=["GET", "POST"])

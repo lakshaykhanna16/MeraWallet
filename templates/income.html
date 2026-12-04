@@ -4,7 +4,7 @@
 {% block title %}MeraWallet | Income{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/expenses.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/income-expenses.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -30,6 +30,21 @@
         </div>
 
         <div class="card">
+
+            <form method="GET" action="{{ url_for('income') }}" class="search-form">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search income by title..."
+                    value="{{ search }}"
+                >
+
+                <button type="submit" class="green-button">Search</button>
+
+                {% if search %}
+                    <a href="{{ url_for('income') }}" class="clear-search">Clear</a>
+                {% endif %}
+            </form>
 
             <div class="table-container">
 
