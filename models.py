@@ -27,7 +27,7 @@ class Expense(db.Model):
     user_id = db.Column(
         db.Integer,
         db.ForeignKey("users.user_id"),
-        nullable=True
+        nullable=False
     )
 
 
