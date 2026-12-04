@@ -1,6 +1,6 @@
 # MeraWallet
 
-MeraWallet is a personal expense tracker. You log what you spend, and it shows you where the money is going: your total spending, this month's spending and a breakdown by category.
+MeraWallet is a personal money tracker. You log what you earn and what you spend, and it shows you your balance, how your income and spending compare month by month, and where the money is going.
 
 I built it as my final project for Harvard's CS50x.
 
@@ -9,10 +9,12 @@ I built it as my final project for Harvard's CS50x.
 ## Features
 
 - Sign up and log in with your own account (passwords are hashed with Werkzeug)
+- Add, edit and delete income
 - Add, edit and delete expenses
-- Dashboard with total spent, this month's spending and number of transactions
+- Dashboard with your balance, total income and total expenses
+- Bar chart of income vs expenses for the last 6 months
 - Doughnut chart of spending by category
-- Your five most recent transactions on the dashboard
+- Your five most recent expenses on the dashboard
 - Every user sees only their own data
 - Works on mobile as well as desktop
 

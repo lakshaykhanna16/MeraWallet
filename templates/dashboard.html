@@ -6,48 +6,89 @@
 {% block content %}
 <div class="page">
 
-    <!-- sidebar -->
     <nav class="sidebar">
         <p class="logo">Mera<span>Wallet</span></p>
+
         <a href="{{ url_for('dashboard') }}" class="active">Dashboard</a>
+        <a href="{{ url_for('income') }}">Income</a>
         <a href="{{ url_for('expenses') }}">Expenses</a>
         <a href="{{ url_for('logout') }}" class="logout">Logout</a>
     </nav>
 
     <main>
+
         <div class="page-header">
             <h1>Dashboard</h1>
-            <a href="{{ url_for('add_expense') }}" class="green-button">+ Add Expense</a>
+
+            <div>
+                <a href="{{ url_for('add_income') }}" class="green-button">
+                    + Add Income
+                </a>
+
+                <a href="{{ url_for('add_expense') }}" class="green-button">
+                    + Add Expense
+                </a>
+            </div>
         </div>
 
         <!-- summary cards -->
         <div class="cards">
 
             <div class="card">
-                <p class="grey-text">Total spent</p>
-                <h2>₹{{ "%.2f"|format(total_spent) }}</h2>
+                <p class="grey-text">Balance</p>
+                <h2>₹{{ "%.2f"|format(remaining_balance) }}</h2>
+                <p class="small-text">Total income minus total expenses</p>
             </div>
 
             <div class="card">
-                <p class="grey-text">This month</p>
-                <h2>₹{{ "%.2f"|format(month_spent) }}</h2>
+                <p class="grey-text">Total income</p>
+                <h2 class="green-text">₹{{ "%.2f"|format(total_income) }}</h2>
             </div>
 
             <div class="card">
-                <p class="grey-text">Number of expenses</p>
-                <h2>{{ expense_count }}</h2>
+                <p class="grey-text">Total expenses</p>
+                <h2 class="red-text">₹{{ "%.2f"|format(total_spent) }}</h2>
+                <p class="small-text">Number of expenses: {{ expense_count }}</p>
             </div>
 
         </div>
 
-        <!-- row with 2 boxes: expenses (left) and chart (right) -->
+        <!-- charts -->
         <div class="dashboard-row">
 
-        <!-- recent expenses (left, 60%) -->
-        <div class="card left-box">
+            <div class="card wide-box">
+
+                <h3>Income vs Expenses (last 6 months)</h3>
+
+                <div class="chart-container">
+                    <canvas id="monthChart"></canvas>
+                </div>
+
+            </div>
+
+            <div class="card narrow-box">
+
+                <h3>Spending by Category</h3>
+
+                {% if category_labels %}
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                {% else %}
+                <p class="grey-text">No expenses yet.</p>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- recent expenses -->
+        <div class="card">
+
             <h3>Recent Expenses</h3>
 
             <div class="table-container">
+
                 <table>
                     <thead>
                         <tr>
@@ -59,73 +100,128 @@
                     </thead>
 
                     <tbody>
+
                         {% for expense in recent_expenses %}
                         <tr>
                             <td>{{ expense.title }}</td>
-                            <td><span class="tag">{{ expense.category }}</span></td>
+
+                            <td>
+                                <span class="tag">{{ expense.category }}</span>
+                            </td>
+
                             <td>{{ expense.date.strftime("%d %b %Y") }}</td>
+
                             <td class="amount">
                                 ₹{{ "%.2f"|format(expense.amount) }}
                             </td>
                         </tr>
+
                         {% else %}
                         <tr>
                             <td colspan="4">No expenses yet. Add your first expense!</td>
                         </tr>
                         {% endfor %}
+
                     </tbody>
                 </table>
+
             </div>
 
-            <a href="{{ url_for('expenses') }}">View all expenses →</a>
-        </div>
-
-        <!-- category chart (right, 40%) -->
-        <div class="card right-box">
-            <h3>Spending by Category</h3>
-
-            <div class="chart-container">
-                <canvas id="categoryChart"></canvas>
-            </div>
-        </div>
+            <a href="{{ url_for('expenses') }}" class="view-all">View all expenses →</a>
 
         </div>
-        <!-- end of dashboard-row -->
-
 
     </main>
 
 </div>
+{% endblock %}
 
-
-<!-- Chart.js library -->
+{% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-    // Get category names and amounts from Flask
-    const labels = {{ category_labels | tojson }};
-    const amounts = {{ category_amounts | tojson }};
 
-    // Find our canvas
-    const chartArea = document.getElementById("categoryChart");
+    // grey text and dark grid lines so the charts match the dark theme
+    Chart.defaults.color = "#91a29a";
+    Chart.defaults.borderColor = "#263631";
 
-    // Create the chart
-    new Chart(chartArea, {
-        type: "doughnut",
+
+    // Income vs expenses chart (last 6 months)
+    const monthLabels = {{ month_labels | tojson }};
+    const monthIncomeAmounts = {{ month_income_amounts | tojson }};
+    const monthSpentAmounts = {{ month_spent_amounts | tojson }};
+
+    const monthArea = document.getElementById("monthChart");
+
+    new Chart(monthArea, {
+        type: "bar",
 
         data: {
-            labels: labels,
+            labels: monthLabels,
 
-            datasets: [{
-                data: amounts
-            }]
+            datasets: [
+                {
+                    label: "Income",
+                    data: monthIncomeAmounts,
+                    backgroundColor: "#22c982",
+                    borderRadius: 6
+                },
+                {
+                    label: "Expenses",
+                    data: monthSpentAmounts,
+                    backgroundColor: "#ff7070",
+                    borderRadius: 6
+                }
+            ]
         },
 
         options: {
             responsive: true,
-            maintainAspectRatio: false
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
         }
     });
-</script>
 
+
+    // Spending by category chart (all expenses)
+    const categoryLabels = {{ category_labels | tojson }};
+    const categoryAmounts = {{ category_amounts | tojson }};
+
+    // only draw it when there are expenses this month
+    if (categoryLabels.length > 0) {
+
+        const categoryArea = document.getElementById("categoryChart");
+
+        new Chart(categoryArea, {
+            type: "doughnut",
+
+            data: {
+                labels: categoryLabels,
+
+                datasets: [{
+                    data: categoryAmounts,
+                    backgroundColor: ["#22c982", "#4da3ff", "#f5b942", "#ff7070", "#b07cff", "#4dd4d4", "#ff9f5a", "#91a29a"],
+                    borderColor: "#111a18"
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                }
+            }
+        });
+    }
+
+</script>
 {% endblock %}
