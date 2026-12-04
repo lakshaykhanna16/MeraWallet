@@ -1,5 +1,7 @@
 # MeraWallet
 
+![MeraWallet Thumbnail](assets/thumbnail.png)
+
 #### Video Demo: https://www.youtube.com/watch?v=Hl2mQmRU_cY
 
 #### Live App: https://merawallet.vercel.app/
@@ -44,6 +46,7 @@ MeraWallet/
 ├── models.py               # User, Expense and Income database models
 ├── extensions.py           # Shared SQLAlchemy object
 ├── requirements.txt        # Python packages
+├── assets/                 # README thumbnail
 ├── templates/              # Jinja HTML pages
 └── static/
     ├── css/                # Stylesheets
