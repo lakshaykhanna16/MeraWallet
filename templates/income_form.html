@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block title %}MeraWallet | {{ "Edit Income" if income else "Add Income" }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/expenses_form.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="center-page">
+
+    <div class="box">
+
+        <h1>{{ "Edit Income" if income else "Add Income" }}</h1>
+
+        <form method="POST">
+
+            <label for="title">Income source</label>
+
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="e.g. Monthly pocket money"
+                value="{{ income.title if income else '' }}"
+                required
+            >
+
+            <label for="amount">Amount (₹)</label>
+
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                min="0.01"
+                step="0.01"
+                placeholder="e.g. 5000"
+                value="{{ income.amount if income else '' }}"
+                required
+            >
+
+            <label for="category">Category</label>
+
+            <select id="category" name="category" required>
+
+                <option value="">Select a category</option>
+
+                {% for category in [
+                    "Salary",
+                    "Pocket Money",
+                    "Freelancing",
+                    "Scholarship",
+                    "Gift",
+                    "Investment",
+                    "Other"
+                ] %}
+
+                <option value="{{ category }}"
+                    {% if income and income.category == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label for="date">Date</label>
+
+            <input
+                type="date"
+                id="date"
+                name="date"
+                value="{{ income.date.isoformat() if income else '' }}"
+                required
+            >
+
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="3"
+                placeholder="Add a note..."
+            >{{ income.description if income else '' }}</textarea>
+
+            <a href="{{ url_for('income') }}" class="grey-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="green-button">
+                {{ "Update Income" if income else "Save Income" }}
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}

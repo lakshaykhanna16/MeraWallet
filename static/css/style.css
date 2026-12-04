@@ -151,23 +151,50 @@ th {
 }
 .chart-container {
     position: relative;
-    height: 300px;
+    height: 260px;
     width: 100%;
 }
 
-/* expenses + chart side by side */
+/* dashboard */
+
+.small-text {
+  margin-bottom: 0;
+  color: #91a29a;
+  font-size: 13px;
+}
+
+.green-text {
+  color: #22c982;
+}
+
+.red-text {
+  color: #ff7070;
+}
+
+/* space between the two buttons at the top */
+.page-header .green-button {
+  margin-left: 8px;
+}
+
+/* two charts side by side */
 .dashboard-row {
   display: flex;
   gap: 16px;
 }
 
 /* 3 parts + 2 parts = 60% / 40% */
-.left-box {
+.wide-box {
   flex: 3;
 }
 
-.right-box {
+.narrow-box {
   flex: 2;
+}
+
+.view-all {
+  display: inline-block;
+  margin-top: 14px;
+  color: #22c982;
 }
 
 /* phones */
